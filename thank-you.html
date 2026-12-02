@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You — Elora</title>
+<meta name="robots" content="noindex,nofollow">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QEKD56L29Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QEKD56L29Y');
+  gtag('config', 'AW-18608791264');
+</script>
+
+<link rel="icon" href="1024×1024px.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --dark:#1A1228;
+  --dark2:#22183A;
+  --accent:#9B8DC7;
+  --accent2:#C9C0E8;
+  --cream:#FAF8F5;
+  --muted:#7A6E96;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--cream);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;}
+.container{text-align:center;max-width:480px;}
+.icon{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:48px;color:var(--accent);margin-bottom:24px;}
+h1{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;line-height:1.1;margin-bottom:16px;}
+h1 em{font-style:italic;color:var(--accent2);}
+p{font-size:15px;color:rgba(255,255,255,0.5);line-height:1.8;margin-bottom:32px;}
+.btn{display:inline-block;background:var(--accent);color:white;padding:13px 28px;border-radius:28px;font-size:14px;font-weight:500;text-decoration:none;transition:opacity 0.2s;}
+.btn:hover{opacity:0.85;}
+.sub{font-size:12px;color:rgba(255,255,255,0.3);margin-top:24px;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="icon">✦</div>
+  <h1>Thank you for your <em>purchase</em></h1>
+  <p>Check your email for your download link. We hope your Elora workbook brings you clarity, peace and a little joy.</p>
+  <a href="https://elora-app.com/#products" class="btn">Explore more workbooks</a>
+  <p class="sub">Questions? <a href="mailto:support@elora-app.com" style="color:var(--accent2);text-decoration:none;">support@elora-app.com</a></p>
+</div>
+
+<script>
+(function() {
+  // Prevent duplicate conversions using sessionStorage
+  var SESSION_KEY = 'elora_conversion_fired';
+
+  // Parse URL parameters from Gumroad redirect
+  // Gumroad appends: ?product=PRODUCTID&sale_id=SALEID&price=PRICE&email=EMAIL
+  function getParam(name) {
+    var url = new URL(window.location.href);
+    return url.searchParams.get(name);
+  }
+
+  var saleId    = getParam('sale_id') || getParam('order_id') || getParam('purchase_id');
+  var price     = parseFloat(getParam('price') || '0');
+  var currency  = getParam('currency') || 'MAD';
+
+  // Build a unique key for this transaction
+  var txKey = SESSION_KEY + '_' + (saleId || 'unknown');
+
+  // Fire only once per unique transaction
+  if (!sessionStorage.getItem(txKey)) {
+    sessionStorage.setItem(txKey, '1');
+
+    // Also persist in localStorage to guard across page refreshes
+    var lsKey = 'elora_conv_' + saleId;
+    if (saleId && localStorage.getItem(lsKey)) {
+      // Already fired for this sale ID in a previous session — skip
+      return;
+    }
+    if (saleId) {
+      try { localStorage.setItem(lsKey, '1'); } catch(e) {}
+    }
+
+    // Fire Google Ads conversion
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18608791264/-n1VCPya0MMdEOC9rqlF',
+      'value': price > 0 ? price : undefined,
+      'currency': currency,
+      'transaction_id': saleId || undefined
+    });
+
+    // Also send to GA4 as a purchase event
+    if (saleId) {
+      gtag('event', 'purchase', {
+        'transaction_id': saleId,
+        'value': price,
+        'currency': currency
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>
